@@ -1,5 +1,7 @@
 # Résultats
 
+## Version 4, sur BreaKHis
+
 7 909 images, 70 cas : 16 bénins et 54 malins. Chaque cas compte autant, quel que soit son nombre d'images. Entre crochets : intervalle à 95 %.
 
 ## Avec un seul seuil
@@ -30,7 +32,37 @@ Avec 5 images, trois cas concentrent presque toutes les erreurs graves : deux ca
 
 Elle ne reconnaît pas de façon fiable les 8 types de tumeurs. Certains n'ont que 2 à 7 cas. Seule la distinction entre bénin et malin est présentée ici.
 
+## Examen externe de la version 4, sur BACH
+
+400 images, 100 par catégorie, jamais vues et sans réentraînement. Seuils de la version 4, à la finesse du grossissement 40.
+
+| | Résultat | Objectif |
+|---|---|---|
+| AUC | 0,817 | |
+| Cancers détectés | 98 % [96 à 100] | 95 % |
+| Images sans cancer reconnues | 33 % [26 à 40] | 80 %, **non atteint** |
+
+| Catégorie | L'IA dit « cancer » |
+|---|---|
+| Tissu normal | 73 % |
+| Lésion bénigne | 61 % |
+| Cancer in situ | 99 % |
+| Cancer invasif | 97 % |
+
+Changer le seuil n'aurait pas suffi : même réglé sur BACH, il ne reconnaîtrait qu'environ 40 % des images sans cancer.
+
+## Version 5, formée avec BreaKHis et BACH
+
+Validation croisée imbriquée, une image à la fois. Chaque image est jugée par une IA qui n'a pas vu son groupe, mais qui connaît son jeu de données.
+
+| | AUC | Cancers détectés | Images sans cancer reconnues |
+|---|---|---|---|
+| BACH | 0,976 | 96 % [88 à 99] | 86 % [79 à 96] |
+| BreaKHis, grossissement 40 | 0,944 | 97 % [95 à 99] | 70 % [53 à 86] |
+
+Contrôle : formée sur BACH seul et testée sur BreaKHis, l'IA obtient une AUC de 0,54, presque le hasard. Apprendre dans un hôpital ne suffit pas à réussir dans un autre.
+
 ## La suite
 
-- Tester sur des images d'un autre laboratoire.
-- Faire une petite application de démonstration.
+- Tester la version 5 dans un hôpital inconnu, avec un troisième jeu de données.
+- Faire une application de démonstration seulement si ce test est réussi.

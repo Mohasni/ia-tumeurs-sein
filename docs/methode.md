@@ -8,7 +8,7 @@ Ce modèle n'est jamais modifié. C'est ce qui permet de travailler avec peu de 
 
 ## 2. Apprendre la dernière étape
 
-Une régression logistique apprend à reconnaître 8 types de tumeurs à partir des empreintes. Le risque de cancer est la somme des probabilités des 4 types malins. Un modèle simple est plus facile à comprendre et risque moins d'apprendre par cœur.
+Jusqu'à la version 4, une régression logistique apprend à reconnaître 8 types de tumeurs à partir des empreintes. Le risque de cancer est la somme des probabilités des 4 types malins. Un modèle simple est plus facile à comprendre et risque moins d'apprendre par cœur.
 
 ## 3. Regrouper les images par cas
 
@@ -35,6 +35,10 @@ L'opération est répétée avec 3 découpages différents. L'objectif fixé au 
 
 Avec deux seuils au lieu d'un, l'IA répond « bénin », « malin » ou « à vérifier ». Les seuils visent au plus 2 % de cancers dits bénins et 5 % de bénins dits malins. Cet objectif a été fixé avant de voir les résultats, et il n'est pas atteint sur les cas de test : voir les [résultats](resultats.md).
 
-## 6. Garder le modèle et ses seuils ensemble
+## 6. Apprendre avec un second jeu de données
+
+La version 5 ajoute BACH, qui contient du tissu normal. Elle répond seulement « cancer » ou « pas cancer », car BACH ne donne pas les 8 types. Chaque jeu de données et chaque réponse pèsent autant, pour éviter que l'IA devine la réponse d'après le style des images. Les images de BACH qui se ressemblent beaucoup restent ensemble, car les patientes ne sont pas toutes indiquées.
+
+## 7. Garder le modèle et ses seuils ensemble
 
 Dans une ancienne version, le modèle et les seuils étaient dans deux fichiers, et ils ont fini par ne plus correspondre. Ils sont maintenant enregistrés dans un seul fichier.
